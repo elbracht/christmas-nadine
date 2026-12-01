@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadine's Wunschzettel 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --night: #06162B;
+    --night-deep: #040f1f;
+    --cream: #f7efdf;
+    --gold: #c5a36c;
+    --text: #173353;
+    --text-muted: #557296;
+    --ice: #e8f1fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--night);
+    background-image: radial-gradient(circle at 50% 0%, var(--night) 0%, var(--night-deep) 70%);
+    color: var(--text);
+    font-family: 'Amatic SC', sans-serif;
+    font-size: 22px;
+    line-height: 1.45;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--ice);
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-family: 'Baskervville', serif;
+    font-size: clamp(38px, 7vw, 62px);
+    font-weight: 400;
+    margin: 0 0 10px;
+    color: var(--cream);
+}
+
+header p {
+    color: #d7c7a7;
+    letter-spacing: 2px;
+    font-size: 19px;
+    text-transform: uppercase;
+}
+
+.decor {
+    color: var(--gold);
+    font-size: 32px;
+    margin: 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: var(--cream);
+    padding: 45px 55px;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0008;
+    position: relative;
+    z-index: 1;
+}
+
+.intro {
+    text-align: center;
+    font-family: 'Baskervville', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    color: var(--text);
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 28px 0;
+    border-bottom: 1px solid #d9cbb3;
+}
+
+.product:last-child {
+    border-bottom: none;
+}
+
+.product img {
+    width: 210px;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product img:hover {
+    transform: scale(1.04);
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-number {
+    color: var(--text-muted);
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.product h2 {
+    font-family: 'Baskervville', serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    line-height: 1.35;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--ice);
+    background: var(--night);
+    padding: 11px 17px;
+    border-radius: 3px;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+}
+
+.links a:hover {
+    background: #173356;
+}
+
+.music-control {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: 25px;
+}
+
+#music-toggle {
+    font-family: 'Amatic SC', sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+    background: var(--gold);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 24px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#music-toggle:hover {
+    background: #d8b77f;
+    transform: translateY(-1px);
+}
+
+#music-toggle:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+}
+
+.fine-print {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: 30px;
+    color: #d7c7a7;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.fine-print-label {
+    display: block;
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.fine-print p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .container {
+        padding: 25px 20px;
+    }
+
+    .product {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .product img {
+        width: 100%;
+        max-width: 260px;
+        height: 190px;
+    }
+
+    .links {
+        justify-content: center;
+    }
+
+    .product h2 {
+        font-size: 26px;
+    }
+
+    .intro {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+    <div class="decor">✦ ❄ ✦</div>
+    <h1>Nadine's Wunschzettel</h1>
+    <p>Meine Weihnachtswünsche</p>
+    <div class="decor">♡</div>
+</header>
+
+<main class="container">
+
+    <div class="intro">
+        Frohe Weihnachten! Möge euer Keksvorrat größer sein als eure Gewissensbisse.
+    </div>
+
+    <!-- PRODUKT 1 -->
+    <section class="product">
+        <a href="https://happysprinkles.com/products/colour-mill-outback-set"
+           target="_blank" rel="noopener">
+            <img
+            src="https://happysprinkles.com/cdn/shop/products/happy-sprinkles-colour-mill-outback-set-42235157217545.jpg?v=1672999282&width=1000"
+            alt="Colour Mill Outback Set">
+        </a>
+
+        <div class="product-info">
+            <div class="product-number">Wunsch Nr. 01</div>
+            <h2>Colour Mill Botanical &amp; Outback Set</h2>
+
+            <div class="links">
+                <a href="https://happysprinkles.com/products/colour-mill-botanical-set"
+                   target="_blank" rel="noopener">
+                    Botanical Set ↗
+                </a>
+
+                <a href="https://happysprinkles.com/products/colour-mill-outback-set"
+                   target="_blank" rel="noopener">
+                    Outback Set ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUKT 2 -->
+    <section class="product">
+        <a href="https://gluckigluck.com/en/products/gluckigluck-carafe-yellow?variant=34700295831686"
+           target="_blank" rel="noopener">
+            <img
+            src="https://www.seabreeze.at/cdn/shop/files/cebe8bf4-344f-4a07-bd3d-62b89073050f.png?v=1784034070&width=3840"
+            alt="Gluckigluck Karaffe Yellow">
+        </a>
+
+        <div class="product-info">
+            <div class="product-number">Wunsch Nr. 02</div>
+            <h2>Gluckigluck Karaffe "Yellow"</h2>
+
+            <div class="links">
+                <a href="https://gluckigluck.com/en/products/gluckigluck-carafe-yellow?variant=34700295831686"
+                   target="_blank" rel="noopener">
+                    Zum Produkt ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUKT 3 -->
+    <section class="product">
+        <a href="https://evocsports.com/products/hydration-bladder-2-insulated-1?variant=51399174783240"
+           target="_blank" rel="noopener">
+            <img
+            src="https://evocsports.com/cdn/shop/files/601123121_HYDRATION_BLADDER_2_INSULATED_dt03.jpg?v=1749656014&width=1000"
+            alt="EVOC Hydration Bladder">
+        </a>
+
+        <div class="product-info">
+            <div class="product-number">Wunsch Nr. 03</div>
+            <h2>EVOC Hydration Bladder 2 Insulated</h2>
+
+            <div class="links">
+                <a href="https://evocsports.com/products/hydration-bladder-2-insulated-1?variant=51399174783240"
+                   target="_blank" rel="noopener">
+                    Zum Produkt ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="music-control">
+    <button id="music-toggle" type="button">Melodie ausschalten</button>
+</div>
+
+<div class="fine-print">
+    <span class="fine-print-label">Kleingedrucktes</span>
+    <p>Mögliche Preisdifferenzen zu 50 Euro werden natürlich übernommen. :)</p>
+</div>
+
+<audio id="jingle-audio"
+       src="lnplusmusic-christmas-christmas-music-635471.mp3"
+       preload="auto"></audio>
+
+<script>
+    const audio = document.getElementById('jingle-audio');
+    const musicToggle = document.getElementById('music-toggle');
+    let waitingForInteraction = false;
+    let userMuted = false;
+
+    function armFallback() {
+        if (waitingForInteraction || userMuted) return;
+        waitingForInteraction = true;
+        ['pointerdown', 'keydown', 'touchstart'].forEach((eventName) => {
+            window.addEventListener(eventName, startAudio, { once: true, passive: true });
+        });
+    }
+
+    function startAudio() {
+        if (userMuted) return;
+        const attempt = audio.play();
+        if (attempt && attempt.then) {
+            attempt.then(
+                () => { waitingForInteraction = false; },
+                armFallback
+            );
+        }
+    }
+
+    // Der Button steuert die Musik exklusiv, ohne den Autoplay-Fallback auszulösen
+    ['pointerdown', 'keydown', 'touchstart'].forEach((eventName) => {
+        musicToggle.addEventListener(eventName, (event) => event.stopPropagation());
+    });
+
+    musicToggle.addEventListener('click', () => {
+        userMuted = !userMuted;
+        if (userMuted) {
+            audio.pause();
+            musicToggle.textContent = 'Melodie einschalten';
+        } else {
+            startAudio();
+            musicToggle.textContent = 'Melodie ausschalten';
+        }
+    });
+
+    startAudio();
+
+    // Langsam fallende Schneepunkte auf dunkelblauem Hintergrund
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let flakes = [];
+
+    function resizeSnow() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const count = Math.round((window.innerWidth * window.innerHeight) / 9000);
+        flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            radius: 1 + Math.random() * 2.5,
+            speed: 0.15 + Math.random() * 0.45,
+            drift: (Math.random() - 0.5) * 0.3,
+            phase: Math.random() * Math.PI * 2,
+            opacity: 0.35 + Math.random() * 0.5
+        }));
+        drawSnow();
+    }
+
+    function drawSnow() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.fillStyle = '#ffffff';
+        for (const flake of flakes) {
+            ctx.globalAlpha = flake.opacity;
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    function animateSnow() {
+        for (const flake of flakes) {
+            flake.y += flake.speed;
+            flake.x += flake.drift + Math.sin(flake.y / 90 + flake.phase) * 0.15;
+            if (flake.y > window.innerHeight + 5) {
+                flake.y = -5;
+                flake.x = Math.random() * window.innerWidth;
+            }
+            if (flake.x < -5) flake.x = window.innerWidth + 5;
+            if (flake.x > window.innerWidth + 5) flake.x = -5;
+        }
+        drawSnow();
+        if (!reduceMotion) requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+    animateSnow();
+</script>
+
+</body>
+</html>
